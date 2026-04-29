@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from contextlib import asynccontextmanager
 from sqlalchemy import text
 from app.api.router import api_router
-from app.db import engine
+from app.db import Base, engine
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -13,6 +13,7 @@ async def lifespan(app: FastAPI):
     except Exception as e:
         print(f"Database connection failed: {e}")
         raise e
+    Base.metadata.create_all(bind=engine)
     print("Server starting")
     yield
     print("Server shutting down")
